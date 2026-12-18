@@ -8,6 +8,7 @@ const sha = (process.env.CF_PAGES_COMMIT_SHA || sh('git rev-parse HEAD')).slice(
 const v = '1.0' + (n ? '.' + n : '') + (sha ? ' ' + sha : '');
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');
-for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) fs.copyFileSync(f, 'dist/' + f);
+fs.mkdirSync('dist/fonts');
+for (const f of ['index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/press-start-2p.woff2', 'fonts/OFL.txt']) fs.copyFileSync(f, 'dist/' + f);
 fs.writeFileSync('dist/index.html', fs.readFileSync('index.html', 'utf8').replaceAll('__BUILD__', v));
 console.log('Build', v);
